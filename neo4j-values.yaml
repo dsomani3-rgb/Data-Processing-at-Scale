@@ -1,0 +1,17 @@
+neo4j:
+  name: neo4j-standalone
+  edition: community
+  password: processingpipeline
+  resources:
+    cpu: "500m"
+    memory: "2Gi"
+
+volumes:
+  data:
+    mode: defaultStorageClass
+
+env:
+  NEO4J_PLUGINS: '["graph-data-science"]'
+
+config:
+  dbms.security.procedures.unrestricted: "gds.*"
